@@ -4,6 +4,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 from src.budget_manager.cli import main
 from src.budget_manager.models import make_transaction
@@ -219,6 +220,54 @@ class BudgetManagerTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("Error:", errors.getvalue())
         self.assertFalse(self.path.exists())
+
+
+    def test_interactive_add_and_summary(self):
+        output = StringIO()
+
+        inputs = [
+            "1",
+            "2026-11-18",
+            "expense",
+            "food",
+            "18.50",
+            "3",
+            "0"
+        ]
+
+        with patch("src.budget_manager.cli.DEFAULT_DATA", self.path):
+            with patch("builtins.input", side_effect=inputs):
+                with redirect_stdout(output):
+                    code = main([])
+
+        self.assertEqual(code, 0)
+        self.assertEqual(len(load_transactions(self.path)), 1)
+        self.assertIn("Total Expenses: 18.50 EUR", output.getvalue())
+
+    def test_interactive_invalid_option(self):
+        output = StringIO()
+
+        with patch("src.budget_manager.cli.DEFAULT_DATA", self.path):
+            with patch("builtins.input", side_effect=["9", "0"]):
+                with redirect_stdout(output):
+                    code = main([])
+
+        self.assertEqual(code, 0)
+        self.assertIn("Invalid option", output.getvalue())
+        self.assertIn("Goodbye!", output.getvalue())
+
+    def test_interactive_eof(self):
+        output = StringIO()
+
+        with patch("src.budget_manager.cli.DEFAULT_DATA", self.path):
+            with patch("builtins.input", side_effect=EOFError):
+                with redirect_stdout(output):
+                    code = main([])
+
+        self.assertEqual(code, 0)
+        self.assertIn("Exited.", output.getvalue())
+
+
 
 if __name__ == "__main__":
     unittest.main()
