@@ -171,5 +171,54 @@ class BudgetManagerTests(unittest.TestCase):
             backup_transactions(self.path, backup_path)
 
 
+
+    def test_missing_backup_file(self):
+        errors = StringIO()
+
+        with redirect_stderr(errors):
+            code = main([
+                "--data", str(self.path),
+                "backup"
+            ])
+
+        self.assertEqual(code, 1)
+        self.assertIn(
+            "No transaction file exists",
+            errors.getvalue()
+        )
+
+    def test_csv_path_is_directory(self):
+        errors = StringIO()
+
+        with redirect_stderr(errors):
+            code = main([
+                "--data", self.folder.name,
+                "list"
+            ])
+
+        self.assertEqual(code, 1)
+        self.assertIn("Error:", errors.getvalue())
+
+    def test_write_failure(self):
+        temp_path = self.path.with_name(
+            self.path.name + ".tmp"
+        )
+        temp_path.mkdir()
+
+        errors = StringIO()
+
+        with redirect_stderr(errors):
+            code = main([
+                "--data", str(self.path),
+                "add", "5",
+                "--kind", "expense",
+                "--category", "food",
+                "--date", "2026-11-18"
+            ])
+
+        self.assertEqual(code, 1)
+        self.assertIn("Error:", errors.getvalue())
+        self.assertFalse(self.path.exists())
+
 if __name__ == "__main__":
     unittest.main()
