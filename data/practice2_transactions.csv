@@ -1,4 +1,3 @@
-
 id,date,kind,category,amount,currency
 T001,2026-10-01,income,salary,2500.00,EUR
 T002,2026-10-02,expense,housing,850.00,EUR
