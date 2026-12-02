@@ -315,5 +315,4 @@ Additional design decisions and information about AI assistance are documented i
 
 Final implementation commit:
 
-`45761030e611f74e37442e60be43f09e38ceea18`
-
+`413bb76ebc49480163edc3951ae4dcf69355aef0`
