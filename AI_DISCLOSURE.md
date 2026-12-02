@@ -7,6 +7,8 @@ I used this assistance to understand how to organize the application, separate r
 
 I reviewed the code in VS Code and used the automated tests to check the implementation.
 
+AI assistance also included the automated tests, sample datasets, dependency configuration and documentation.
+
 ## Verification
 
 ### Financial summary
