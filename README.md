@@ -309,3 +309,11 @@ Practice1_Personal_Budget_Manager/
 The project separates transaction management, validation, storage, financial analysis and command-line interaction into different modules.
 
 Additional design decisions and information about AI assistance are documented in `DESIGN.md` and `AI_DISCLOSURE.md`.
+
+
+## Submission
+
+Final implementation commit:
+
+`45761030e611f74e37442e60be43f09e38ceea18`
+
