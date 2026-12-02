@@ -1,94 +1,118 @@
+# Personal Budget Manager - Practice 1 & 2
 
-# Personal Budget Manager
-
-Practice 1 - Programming with Python
+Programming with Python
 
 ## Description
 
-A Python application for managing personal income and expenses.
+This project contains two releases of a Personal Budget Manager.
 
-The application allows users to add transactions, display existing records, calculate financial summaries and create backups.
+- **Practice 1:** Transaction management, input validation, CSV storage, financial summaries, and backups.
+- **Practice 2 (in progress):** pandas-based transaction validation, financial analysis by currency, monthly summaries, filtering, and CSV reports.
 
-Transactions are stored in a CSV file.
+Practice 2 extends the original application while preserving the functionality of Practice 1.
 
 ## Requirements
 
-- Python 3.14
-- No external libraries required
+- Python 3.14 or later
+- uv
+- pandas (installed through uv)
+
+Install dependencies:
+
+```bash
+uv sync
+```
 
 ## How to run
 
 Open a terminal in the project folder.
 
+### Practice 1
+
 Interactive menu:
 
 ```bash
-python run.py
+uv run python run.py
 ```
 
 Display the available commands:
 
 ```bash
-python run.py --help
+uv run python run.py --help
 ```
 
 Add an expense:
 
 ```bash
-python run.py add 18.50 --kind expense --category food
+uv run python run.py add 18.50 --kind expense --category food
 ```
 
 Display transactions:
 
 ```bash
-python run.py list
+uv run python run.py list
 ```
 
 Show the financial summary:
 
 ```bash
-python run.py summary
+uv run python run.py summary
 ```
 
 Create a backup:
 
 ```bash
-python run.py backup
+uv run python run.py backup
 ```
+
+### Practice 2
+
+Currently under development.
 
 ## Sample data
 
-Example transactions are available in:
+### Practice 1
 
-`data/sample_transactions.csv`
+- `data/transactions.csv`: working transaction file.
+- `data/sample_transactions.csv`: valid sample transactions.
+- `data/invalid_transactions.csv`: examples of invalid transactions.
 
-To calculate their summary:
+To calculate the sample summary:
 
 ```bash
-python run.py --data data/sample_transactions.csv summary
+uv run python run.py --data data/sample_transactions.csv summary
 ```
 
+### Practice 2
 
+- `data/practice2_transactions.csv`: 24 valid transactions covering October and November 2026 in EUR and USD.
+- `data/practice2_invalid.csv`: seven invalid records for testing data validation.
 
 ## Tests
 
-Run the automated tests:
+Run all automated tests:
 
 ```bash
-python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
-The tests cover normal transactions, invalid input, empty data, duplicate IDs, CSV persistence and backups.
+The tests cover financial calculations, invalid inputs, duplicate IDs, empty datasets, CSV persistence, file failures, backups, interactive menu behaviour and pandas analysis.
 
 ## Validation
 
-The program checks transaction dates, amounts, categories and transaction types.
+The program checks transaction IDs, dates, amounts, categories, transaction types and currencies.
 
-Amounts must be positive, and transactions must use EUR.
+Amounts must be positive and finite.
+
+Practice 1 supports EUR. Practice 2 supports EUR and USD, calculating financial totals separately for each currency.
+
+Practice 2 identifies invalid records and duplicate IDs without modifying the original CSV file.
 
 ## Known limitations
 
-- Only EUR is supported.
+- Practice 1 only supports EUR.
+- Practice 2 currently supports EUR and USD.
+- No currency conversion is performed.
 - Transactions cannot be edited or deleted.
 - Categories are predefined.
 - Concurrent modification of the same CSV is not supported.
@@ -96,4 +120,14 @@ Amounts must be positive, and transactions must use EUR.
 
 ## Project structure
 
-Business logic, validation, storage and CLI functions are implemented in separate modules.
+- `run.py`: application entry point.
+- `cli.py`: command-line interface and interactive menu.
+- `models.py`: transaction creation.
+- `validation.py`: transaction validation.
+- `services.py`: financial calculations.
+- `storage.py`: CSV persistence and backups.
+- `pandas_analysis.py`: data validation and financial analysis with pandas.
+- `data/`: transaction datasets.
+- `tests/`: automated tests.
+- `DESIGN.md`: design rationale.
+- `AI_DISCLOSURE.md`: disclosure of AI assistance.
