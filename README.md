@@ -1,5 +1,5 @@
 
-# Personal Budget Manager - Practice 1 & 2
+# Personal Budget Manager
 
 Programming with Python
 
@@ -279,7 +279,7 @@ All 58 tests passed in the final local verification of the implementation using 
 ## Project structure
 
 ```text
-Practice1_Personal_Budget_Manager/
+Personal_Budget_Manager/
 ├── data/
 ├── reports/
 │   ├── monthly_summary.csv
