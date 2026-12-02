@@ -3,8 +3,6 @@
 
 Programming with Python
 
-Master in Financial Technology
-
 ## Description
 
 This project contains two releases of a Personal Budget Manager.
